@@ -45,12 +45,16 @@ def hilbert(a: complex, b: complex, rec: int, sens: bool):
     for sub in steps if sens else reversed(steps):
         yield from sub
 
-def main(width: int = 1024, rec: int = 10) -> None:
-    root = tk.Tk()
-    root.title("Courbe de Hilbert — Tkinter")
+def main(width: int = 1024, rec: int = 10, display: bool = True) -> None:
+    root = None
+    canvas = None
+    if display:
+        import tkinter as tk
 
-    canvas = tk.Canvas(root, width=width * 1.1, height=width * 1.1, bg="white", highlightthickness=0)
-    canvas.pack(fill="both", expand=True)
+        root = tk.Tk()
+        root.title("Courbe de Hilbert — Tkinter")
+        canvas = tk.Canvas(root, width=width * 1.1, height=width * 1.1, bg="white", highlightthickness=0)
+        canvas.pack(fill="both", expand=True)
 
     img = Image.new("RGB", (trunc(width * 1.1), trunc(width * 1.1)), "white")
     draw = ImageDraw.Draw(img)
@@ -60,17 +64,22 @@ def main(width: int = 1024, rec: int = 10) -> None:
 
         draw.line([(pt1.real, pt1.imag), (pt2.real, pt2.imag)], fill="black", width=1)
 
-        try:
-            canvas.create_line(pt1.real, pt1.imag, pt2.real, pt2.imag, fill="black", width=1)
-            if i % trunc((4 ** rec) / 1024) == 0:
-                root.update()
-        except tk.TclError as e:
-            return
+        if canvas is not None and root is not None:
+            try:
+                canvas.create_line(pt1.real, pt1.imag, pt2.real, pt2.imag, fill="black", width=1)
+                if i % trunc((4 ** rec) / 1024) == 0:
+                    root.update()
+            except tk.TclError:
+                return
 
     img.save("hilbert.png", format="PNG")
     # root.mainloop()
 
 
 if __name__ == "__main__":
+    import argparse
 
-    main(4096, 12)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--headless", action="store_true")
+    args = parser.parse_args()
+    main(4096, 12, display=not args.headless)
