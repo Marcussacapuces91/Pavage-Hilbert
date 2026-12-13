@@ -1,0 +1,10 @@
+[project]
+name = "pavage-hilbert"
+version = "0.1.0"
+description = "Créer un pavage de Hilbert"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow"]
+
+[tool.uv]
+package = false
