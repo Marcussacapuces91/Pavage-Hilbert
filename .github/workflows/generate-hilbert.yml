@@ -23,13 +23,20 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --no-dev
       - name: Generate hilbert.png
-        run: uv run main.py --headless
+        run: |
+          uv run main.py --headless --rec=5 --filename="hilbert05.png"
+          uv run main.py --headless --rec=6 --filename="hilbert06.png"
+          uv run main.py --headless --rec=7 --filename="hilbert07.png"
+          uv run main.py --headless --rec=8 --filename="hilbert08.png"
+          uv run main.py --headless --rec=9 --filename="hilbert09.png"
+          uv run main.py --headless --rec=10 --filename="hilbert10.png"
+          
       - name: Commit generated image
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hilbert.png
+          git add hilbert*.png
           if ! git diff --cached --quiet; then
-            git commit -m "Update generated Hilbert image"
+            git commit -m "Update generated Hilbert images"
             git push
           fi
