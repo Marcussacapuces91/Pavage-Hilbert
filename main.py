@@ -45,7 +45,7 @@ def hilbert(a: complex, b: complex, rec: int, sens: bool):
     for sub in steps if sens else reversed(steps):
         yield from sub
 
-def main(width: int = 1024, rec: int = 10, display: bool = True) -> None:
+def main(width: int = 1024, rec: int = 10, filename: str = "hilbert.png", display: bool = True) -> None:
     root = None
     canvas = None
     if display:
@@ -72,8 +72,7 @@ def main(width: int = 1024, rec: int = 10, display: bool = True) -> None:
             except tk.TclError:
                 return
 
-    img.save("hilbert.png", format="PNG")
-    # root.mainloop()
+    img.save(filename, format="PNG")
 
 
 if __name__ == "__main__":
@@ -81,5 +80,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--width", type=int, default=512)
+    parser.add_argument("--rec", type=int, default=5)
+    parser.add_argument("--filename", type=str, default="hilbert.png")
+
     args = parser.parse_args()
-    main(4096, 12, display=not args.headless)
+    main(args.width, args.rec, args.filename, display=not args.headless)
