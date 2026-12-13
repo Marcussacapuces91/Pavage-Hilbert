@@ -24,12 +24,12 @@ jobs:
         run: uv sync --no-dev
       - name: Generate hilbert.png
         run: |
-          uv run main.py --headless --rec=5 --filename="hilbert05.png"
-          uv run main.py --headless --rec=6 --filename="hilbert06.png"
-          uv run main.py --headless --rec=7 --filename="hilbert07.png"
-          uv run main.py --headless --rec=8 --filename="hilbert08.png"
-          uv run main.py --headless --rec=9 --filename="hilbert09.png"
-          uv run main.py --headless --rec=10 --filename="hilbert10.png"
+          uv run main.py --headless --rec 5 --filename "hilbert05.png"
+          uv run main.py --headless --rec 6 --filename "hilbert06.png"
+          uv run main.py --headless --rec 7 --filename "hilbert07.png"
+          uv run main.py --headless --rec 8 --filename "hilbert08.png"
+          uv run main.py --headless --rec 9 --filename "hilbert09.png"
+          uv run main.py --headless --rec 10 --filename "hilbert10.png"
           
       - name: Commit generated image
         run: |
