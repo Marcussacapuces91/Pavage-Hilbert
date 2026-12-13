@@ -1,5 +1,3 @@
-
-
 import tkinter as tk
 from itertools import pairwise
 from math import trunc
@@ -48,9 +46,8 @@ def hilbert(a: complex, b: complex, rec: int, sens: bool):
 def main(width: int = 1024, rec: int = 10, filename: str = "hilbert.png", display: bool = True) -> None:
     root = None
     canvas = None
-    if display:
-        import tkinter as tk
 
+    if display:
         root = tk.Tk()
         root.title("Courbe de Hilbert — Tkinter")
         canvas = tk.Canvas(root, width=width * 1.1, height=width * 1.1, bg="white", highlightthickness=0)
@@ -80,7 +77,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--headless", action="store_true")
-    parser.add_argument("--width", type=int, default=512)
+    parser.add_argument("--width", type=int, default=1024)
     parser.add_argument("--rec", type=int, default=5)
     parser.add_argument("--filename", type=str, default="hilbert.png")
 
