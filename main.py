@@ -3,6 +3,7 @@ import tkinter as tk
 from itertools import pairwise
 from math import trunc
 from tkinter import filedialog, ttk
+from typing import Generator
 
 from PIL import Image, ImageDraw, ImageTk
 
@@ -16,7 +17,7 @@ def centre_carre(a: complex, b: complex) -> complex:
         raise ValueError("a should be != to b!")
     return (a + b + 1j * (b - a)) / 2
 
-def hilbert(a: complex, b: complex, rec: int, sens: bool):
+def hilbert(a: complex, b: complex, rec: int, sens: bool) -> Generator[complex]:
     """
     Découpage du carré de base ab en 4 sous carrés passant tous par le centre c du carré initial.
     Ensuite la fonction rend les 4 points de passage, centre des 4 petits carrés parcourus soit dans le send "direct"
@@ -49,7 +50,7 @@ PALETTES = {
     "neon": ((38, 234, 255), (150, 92, 255), (255, 64, 129)),
     "sunset": ((255, 107, 107), (255, 177, 66), (255, 235, 129)),
     "ocean": ((15, 82, 186), (0, 180, 216), (72, 202, 228)),
-    "mono": ((36, 36, 36), (36, 36, 36), (36, 36, 36)),
+    "mono": ((255, 255, 255), (255, 255, 255), (255, 255, 255)),
 }
 
 
@@ -128,7 +129,7 @@ class HilbertApp:
         rec_scale = tk.Scale(
             controls,
             from_=1,
-            to=8,
+            to=10,
             orient="horizontal",
             variable=self.rec_var,
             length=180,
